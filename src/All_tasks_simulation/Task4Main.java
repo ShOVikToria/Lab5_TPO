@@ -1,4 +1,4 @@
-package task1_simulation;
+package All_tasks_simulation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -75,7 +75,6 @@ public class Task4Main {
                 Math.abs(expectedRejection - practicalRejection) / expectedRejection * 100);
     }
 
-    // Допоміжний метод для факторіала
     private static long factorial(int number) {
         long result = 1;
         for (int factor = 2; factor <= number; factor++) result *= factor;

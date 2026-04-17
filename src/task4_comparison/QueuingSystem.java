@@ -1,20 +1,17 @@
-package task1_simulation;
+package task4_comparison;
 
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
+import java.util.List;
+import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class QueuingSystem {
     private final BlockingQueue<Client> queue;
     private final AtomicInteger processedCount = new AtomicInteger(0);
     private final AtomicInteger rejectedCount = new AtomicInteger(0);
-    private final AtomicInteger totalQueueLength = new AtomicInteger(0);
-    private final AtomicInteger sampleCount = new AtomicInteger(0);
-
-    // Лічильник для очікування завершення ВСІХ клієнтів
     private final CountDownLatch latch;
+
+    // ДОДАНО: Список для збереження замірів довжини черги Спостерігачем
+    private final List<Integer> queueLengthSamples = new CopyOnWriteArrayList<>();
 
     public QueuingSystem(int queueCapacity, int totalClients) {
         this.queue = new ArrayBlockingQueue<>(queueCapacity);
@@ -22,14 +19,11 @@ public class QueuingSystem {
     }
 
     public boolean addClient(Client client) {
-        totalQueueLength.addAndGet(queue.size());
-        sampleCount.incrementAndGet();
-
         if (queue.offer(client)) {
             return true;
         } else {
             rejectedCount.incrementAndGet();
-            latch.countDown(); // Клієнт отримав відмову, зменшуємо лічильник
+            latch.countDown();
             return false;
         }
     }
@@ -40,7 +34,7 @@ public class QueuingSystem {
 
     public void incrementProcessed() {
         processedCount.incrementAndGet();
-        latch.countDown(); // Клієнт успішно оброблений, зменшуємо лічильник
+        latch.countDown();
     }
 
     public void awaitCompletion() throws InterruptedException {
@@ -53,12 +47,16 @@ public class QueuingSystem {
         return (double) rejectedCount.get() / total;
     }
 
-    public double getAverageQueueLength() {
-        if (sampleCount.get() == 0) return 0.0;
-        return (double) totalQueueLength.get() / sampleCount.get();
+    public void recordQueueLength() {
+        queueLengthSamples.add(queue.size());
     }
 
-    // Той самий метод для Спостерігача (Завдання 3), який я випадково загубив!
+    // ОНОВЛЕНО: Тепер середнє рахується не математично, а за замірами Спостерігача (як просила викладачка)
+    public double getAverageQueueLength() {
+        if (queueLengthSamples.isEmpty()) return 0.0;
+        return queueLengthSamples.stream().mapToInt(Integer::intValue).average().orElse(0.0);
+    }
+
     public int getCurrentQueueSize() {
         return queue.size();
     }

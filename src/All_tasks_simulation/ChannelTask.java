@@ -1,4 +1,4 @@
-package task1_simulation;
+package All_tasks_simulation;
 
 import java.util.Random;
 
@@ -12,19 +12,17 @@ public class ChannelTask implements Runnable {
 
     @Override
     public void run() {
-        // Працюємо, поки нас не зупинять
         while (!Thread.currentThread().isInterrupted()) {
             try {
                 Client client = system.getClient();
                 if (client != null) {
-                    // Імітуємо час обслуговування клієнта (наприклад, 30-100 мс)
-                    // Генеруємо експоненціальний час (середнє = 64.5)
-                    long delay = (long) (-64.5 * Math.log(1.0 - random.nextDouble()));
-                    Thread.sleep(delay);
+                    double delay = 65.0 + 15.0 * random.nextGaussian();
+                    delay = Math.max(1.0, delay);
+
+                    Thread.sleep((long) delay);
                     system.incrementProcessed();
                 }
             } catch (InterruptedException e) {
-                // Якщо пулу потоків сказали shutdownNow(), виходимо
                 Thread.currentThread().interrupt();
                 break;
             }

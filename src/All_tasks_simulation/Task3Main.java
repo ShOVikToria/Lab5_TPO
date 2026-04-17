@@ -1,4 +1,4 @@
-package task1_simulation;
+package All_tasks_simulation;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -26,8 +26,7 @@ public class Task3Main {
         // 3. Запускаємо генератор тих, кого обслуговують
         executor.execute(new GeneratorTask(system, totalClients));
 
-        // Даємо системі попрацювати 3.5 секунди
-        Thread.sleep(35000);
+        system.awaitCompletion();
 
         // Зупиняємо всі процеси
         executor.shutdownNow();

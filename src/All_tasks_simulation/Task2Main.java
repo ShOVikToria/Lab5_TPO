@@ -1,4 +1,4 @@
-package task1_simulation;
+package All_tasks_simulation;
 
 import java.util.ArrayList;
 import java.util.List;

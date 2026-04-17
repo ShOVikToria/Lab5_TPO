@@ -1,4 +1,4 @@
-package task1_simulation;
+package All_tasks_simulation;
 
 import java.util.Random;
 
@@ -16,16 +16,12 @@ public class GeneratorTask implements Runnable {
     public void run() {
         for (int i = 1; i <= totalClientsToGenerate; i++) {
             try {
-                // Імітуємо час до приходу наступного клієнта (наприклад, 10-50 мс)
-                // Генеруємо експоненціальний час (середнє = 29.5)
-                long delay = (long) (-29.5 * Math.log(1.0 - random.nextDouble()));
-                Thread.sleep(delay);
+                Thread.sleep(random.nextInt(40) + 10); // Рівномірний розподіл (від 10 до 50 мс)
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 break;
             }
-            Client client = new Client(i);
-            system.addClient(client);
+            system.addClient(new Client(i));
         }
     }
 }

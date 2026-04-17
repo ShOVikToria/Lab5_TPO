@@ -1,4 +1,4 @@
-package task1_simulation;
+package All_tasks_simulation;
 
 public class Client {
     private final int id;
